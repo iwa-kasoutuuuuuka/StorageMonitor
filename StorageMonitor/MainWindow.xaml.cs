@@ -40,6 +40,7 @@ public partial class MainWindow : Window
             {
                 if (list) { ListPanel.Visibility = Visibility.Visible; TileScroll.Visibility = Visibility.Collapsed; }
                 await Task.Delay(8000);
+                if (args.Contains("bottom")) { TileScroll.ScrollToEnd(); await Task.Delay(300); }
                 SaveSnapshot(path);
                 Close();
             };
@@ -65,6 +66,7 @@ public partial class MainWindow : Window
         PdhDiskReader? reader = null;
         var meta = new Dictionary<int, DiskInfo>();
         Dictionary<string, VolumeInfo>? volumes = null;
+        var volReader = new VolumeStatsReader();
         string drivesKey = "", instancesKey = "";
         DateTime lastVolumeRefresh = DateTime.MinValue;
 
@@ -84,6 +86,7 @@ public partial class MainWindow : Window
                         return (new PdhDiskReader(), DiskMetadata.LoadDisks());
                     });
                     lastVolumeRefresh = DateTime.MinValue;
+                    volReader.ResetUnsupported();
                 }
 
                 await Task.Delay(_intervalMs, ct);
@@ -98,6 +101,12 @@ public partial class MainWindow : Window
                     lastVolumeRefresh = DateTime.MinValue;
                 }
                 instancesKey = key;
+
+                // Drives without physical-disk counters (RAM disks, virtual drives).
+                var covered = disks.SelectMany(d => d.Letters).ToHashSet(StringComparer.OrdinalIgnoreCase);
+                var (volSamples, volInfos) = await Task.Run(() => volReader.Read(covered), ct);
+                disks.AddRange(volSamples);
+                foreach (var (n, vi) in volInfos) meta[n] = vi;
 
                 bool volumesUpdated = false;
                 if ((DateTime.Now - lastVolumeRefresh).TotalSeconds >= VolumeRefreshSeconds)
@@ -142,7 +151,8 @@ public partial class MainWindow : Window
 
             var letters = s.Letters;
             vm.Letters = string.Join(" ", letters);
-            vm.Title = letters.Count > 0 ? $"ディスク {s.Number} ({vm.Letters})" : $"ディスク {s.Number}";
+            vm.Title = s.Number >= VolumeStatsReader.NumberBase ? $"ボリューム ({vm.Letters})"
+                     : letters.Count > 0 ? $"ディスク {s.Number} ({vm.Letters})" : $"ディスク {s.Number}";
 
             if (meta.TryGetValue(s.Number, out var info))
             {
@@ -172,7 +182,7 @@ public partial class MainWindow : Window
             _vm.TotalRead = Format.Rate(total.ReadBytesPerSec);
             _vm.TotalWrite = Format.Rate(total.WriteBytesPerSec);
         }
-        var busy = disks.Count(d => d.ActivePercent >= 90);
+        var busy = disks.Count(d => d.HasTiming && d.ActivePercent >= 90);
         _vm.Status = $"{disks.Count} 台のディスク" + (busy > 0 ? $" · 高負荷 {busy} 台" : "") +
                      $" · 最終更新 {DateTime.Now:HH:mm:ss}";
     }
@@ -228,7 +238,7 @@ public partial class MainWindow : Window
         auto.Click += (_, _) => SetKindOverride(vm, null);
         menu.Items.Add(auto);
         menu.Items.Add(new Separator());
-        foreach (var k in new[] { DiskKind.NvmeSsd, DiskKind.Ssd, DiskKind.Hdd, DiskKind.SdCard, DiskKind.UsbFlash })
+        foreach (var k in new[] { DiskKind.NvmeSsd, DiskKind.Ssd, DiskKind.Hdd, DiskKind.SdCard, DiskKind.UsbFlash, DiskKind.RamDisk, DiskKind.Virtual })
         {
             var item = new MenuItem { Header = KindStyle.Label(k), IsChecked = vm.KindOverridden && vm.Kind == k };
             var swatch = new System.Windows.Shapes.Rectangle

@@ -3,7 +3,7 @@ using System.Management;
 
 namespace StorageMonitor;
 
-public enum DiskKind { Unknown, NvmeSsd, Ssd, Hdd, SdCard, UsbFlash }
+public enum DiskKind { Unknown, NvmeSsd, Ssd, Hdd, SdCard, UsbFlash, RamDisk, Virtual }
 
 /// <param name="Key">Stable identity of the physical disk (survives disk-number changes), used for memos.</param>
 public sealed record DiskInfo(int Number, string Key, string Model, string Bus, DiskKind Kind, ulong Size);

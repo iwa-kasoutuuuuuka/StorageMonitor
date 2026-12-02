@@ -15,6 +15,10 @@ public sealed class DiskSample
     public double SecPerTransfer { get; set; }
     public double QueueLength { get; set; }
 
+    /// <summary>False for volumes measured via file-system statistics (RAM disks etc.):
+    /// active time, response time and queue length are not available.</summary>
+    public bool HasTiming { get; init; } = true;
+
     /// <summary>Same definition Task Manager uses: 100 - % Idle Time.</summary>
     public double ActivePercent => Math.Clamp(100.0 - IdlePercent, 0, 100);
 

@@ -54,10 +54,28 @@
                         </StackPanel>
                     </DockPanel>
 
-                    <!-- active time graph -->
-                    <TextBlock Text="アクティブ時間 (60 秒)" Style="{StaticResource Dim}" Margin="0,10,0,3"/>
-                    <local:HistoryGraph Height="64" Kind="Active" Accent="{StaticResource ActiveGraph}"
-                                        History="{Binding History}" Revision="{Binding Revision}"/>
+                    <!-- active time graph (physical disks only) -->
+                    <StackPanel Visibility="{Binding HasTiming, Converter={StaticResource BoolToVis}}">
+                        <TextBlock Text="アクティブ時間 (60 秒)" Style="{StaticResource Dim}" Margin="0,10,0,3"/>
+                        <local:HistoryGraph Height="64" Kind="Active" Accent="{StaticResource ActiveGraph}"
+                                            History="{Binding History}" Revision="{Binding Revision}"/>
+                    </StackPanel>
+                    <Border Margin="0,10,0,0" Height="81" CornerRadius="4" Background="#1C1F24"
+                            BorderBrush="#3A404A" BorderThickness="1">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasTiming}" Value="False">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <TextBlock Style="{StaticResource Dim}" TextWrapping="Wrap" TextAlignment="Center"
+                                   VerticalAlignment="Center" Margin="12,0"
+                                   Text="このドライブは Windows のディスク計測の対象外のため、&#x0a;ファイルシステム統計で読み書き量のみ計測しています。&#x0a;(アクティブ時間・応答時間・キュー長は計測できません)"/>
+                    </Border>
 
                     <!-- throughput graph -->
                     <DockPanel Margin="0,8,0,3">

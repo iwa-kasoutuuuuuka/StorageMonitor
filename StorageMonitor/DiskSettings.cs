@@ -62,6 +62,8 @@ public static class KindStyle
         DiskKind.Hdd => "HDD",
         DiskKind.SdCard => "SDカード",
         DiskKind.UsbFlash => "USBメモリ",
+        DiskKind.RamDisk => "RAMディスク",
+        DiskKind.Virtual => "仮想ドライブ",
         _ => "不明",
     };
 
@@ -72,6 +74,8 @@ public static class KindStyle
         DiskKind.Hdd => System.Windows.Media.Color.FromRgb(0x8D, 0x6E, 0x63),     // brown
         DiskKind.SdCard => System.Windows.Media.Color.FromRgb(0xEC, 0x40, 0x7A),  // pink
         DiskKind.UsbFlash => System.Windows.Media.Color.FromRgb(0x43, 0xA0, 0x47),// green
+        DiskKind.RamDisk => System.Windows.Media.Color.FromRgb(0x00, 0x97, 0xA7), // cyan
+        DiskKind.Virtual => System.Windows.Media.Color.FromRgb(0x60, 0x7D, 0x8B), // blue grey
         _ => System.Windows.Media.Color.FromRgb(0x75, 0x75, 0x75),
     };
 

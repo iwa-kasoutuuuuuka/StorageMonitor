@@ -95,8 +95,9 @@ public sealed class DiskViewModel : Observable
 
     double _active;
     public double Active { get => _active; private set => Set(ref _active, value); }
-    public string ActiveText => $"{Active:0}%";
-    public Brush ActiveBrush => Active >= 90 ? High : Active >= 50 ? Mid : Low;
+    public string ActiveText => _hasTiming ? $"{Active:0}%" : "—";
+    public Brush ActiveBrush => !_hasTiming ? NoTiming : Active >= 90 ? High : Active >= 50 ? Mid : Low;
+    static readonly Brush NoTiming = Frozen(0x6B, 0x72, 0x7C);
 
     string _read = "", _write = "", _iops = "", _response = "", _queue = "";
     public string ReadText { get => _read; private set => Set(ref _read, value); }
@@ -111,8 +112,13 @@ public sealed class DiskViewModel : Observable
     IReadOnlyList<VolumeViewModel> _volumes = [];
     public IReadOnlyList<VolumeViewModel> Volumes { get => _volumes; private set => Set(ref _volumes, value); }
 
+    bool _hasTiming = true;
+    /// <summary>False for RAM disks etc.: active time / response / queue are not measurable.</summary>
+    public bool HasTiming { get => _hasTiming; private set => Set(ref _hasTiming, value); }
+
     public void Update(DiskSample s)
     {
+        HasTiming = s.HasTiming;
         var oldBrush = ActiveBrush;
         Active = s.ActivePercent;
         Raise(nameof(ActiveText));
@@ -121,8 +127,8 @@ public sealed class DiskViewModel : Observable
         ReadText = Format.Rate(s.ReadBytesPerSec);
         WriteText = Format.Rate(s.WriteBytesPerSec);
         IopsText = $"{s.ReadsPerSec + s.WritesPerSec:0}";
-        ResponseText = Format.Ms(s.SecPerTransfer);
-        QueueText = $"{s.QueueLength:0.00}";
+        ResponseText = s.HasTiming ? Format.Ms(s.SecPerTransfer) : "—";
+        QueueText = s.HasTiming ? $"{s.QueueLength:0.00}" : "—";
 
         History.Add(s.ActivePercent, s.ReadBytesPerSec, s.WriteBytesPerSec);
         Revision++;
