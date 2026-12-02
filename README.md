@@ -2,6 +2,8 @@
 
 # StorageMonitor (ストレージモニター)
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **複数のストレージを 1 画面でまとめて監視する Windows 用デスクトップアプリ。**
 
 Windows 11 のタスクマネージャー (パフォーマンス タブ) はディスクを 1 台ずつ切り替えて見る作りのため、
@@ -33,6 +35,7 @@ StorageMonitor は接続中の全ディスクをカード (または表) で並�
 - [トラブルシューティング](#トラブルシューティング)
 - [ソースからビルドする](#ソースからビルドする)
 - [しくみ・ファイル構成](#しくみファイル構成)
+- [ライセンス](#ライセンス)
 
 ---
 
@@ -284,6 +287,7 @@ StorageMonitor.exe --snapshot out.png list   # 一覧表示で保存
 ```
 StorageMonitor/
 ├─ README.md
+├─ LICENSE                   MIT ライセンス
 ├─ docs/                     スクリーンショット
 └─ StorageMonitor/
    ├─ StorageMonitor.csproj  プロジェクト (.NET 10 / WPF)
@@ -298,3 +302,9 @@ StorageMonitor/
    ├─ Format.cs              数値の表示形式 (MB/s, GB, ms)
    └─ Assets/                アイコン (app.ico, icon.png)
 ```
+
+## ライセンス
+
+[MIT License](LICENSE) © 2026 iwa-kasoutuuuuuka
+
+個人・商用を問わず、無償で使用・複製・改変・再配布できます。再配布する際は著作権表示とライセンス文 (`LICENSE`) を含めてください。本ソフトウェアは無保証で提供されます。
