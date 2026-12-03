@@ -1,24 +1,43 @@
-<img src="StorageMonitor/Assets/icon.png" width="96" align="right" alt="アイコン">
+<img src="StorageMonitor/Assets/icon.png" width="96" align="right" alt="icon">
 
 # StorageMonitor (ストレージモニター)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/iwa-kasoutuuuuuka/StorageMonitor)](https://github.com/iwa-kasoutuuuuuka/StorageMonitor/releases/latest)
 
-**複数のストレージを 1 画面でまとめて監視する Windows 用デスクトップアプリ。**
+**[日本語](#日本語) | [English](#english)**
+
+**複数のストレージを 1 画面でまとめて監視する Windows 用デスクトップアプリ。**<br>
+**A Windows desktop app that monitors all of your storage drives on one screen.**
+
+### ⬇ ダウンロード / Download
+
+| | |
+|---|---|
+| **exe (最新版 / latest)** | **[StorageMonitor.exe をダウンロード / Download StorageMonitor.exe](https://github.com/iwa-kasoutuuuuuka/StorageMonitor/releases/latest/download/StorageMonitor.exe)** |
+| リリース一覧 / All releases | <https://github.com/iwa-kasoutuuuuuka/StorageMonitor/releases> |
+| 必要なもの / Requires | Windows 10/11 x64 + [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) |
+
+> exe はリポジトリのファイル一覧ではなく、**[Releases](https://github.com/iwa-kasoutuuuuuka/StorageMonitor/releases/latest) ページの「Assets」** にあります。<br>
+> The exe is not in the repository file list — it is attached under **"Assets" on the [Releases](https://github.com/iwa-kasoutuuuuuka/StorageMonitor/releases/latest) page**.
+
+![タイル表示 / Tile view](docs/screenshot-tile.png)
+
+---
+
+<a id="日本語"></a>
+
+# 日本語
 
 Windows 11 のタスクマネージャー (パフォーマンス タブ) はディスクを 1 台ずつ切り替えて見る作りのため、
 USB ストレージを何台もつないでいると「どのディスクが今忙しいのか」を一目で比べられません。
 StorageMonitor は接続中の全ディスクをカード (または表) で並べ、負荷・転送速度・空き容量をリアルタイムに表示します。
 
-![タイル表示](docs/screenshot-tile.png)
-
----
-
 ## 目次
 
 - [主な機能](#主な機能)
 - [動作環境](#動作環境)
-- [インストール](#インストール)
+- [ダウンロードとインストール (exe の場所)](#ダウンロードとインストール-exe-の場所)
 - [使い方](#使い方)
   - [起動と終了](#起動と終了)
   - [画面の構成](#画面の構成)
@@ -37,8 +56,6 @@ StorageMonitor は接続中の全ディスクをカード (または表) で並�
 - [ソースからビルドする](#ソースからビルドする)
 - [しくみ・ファイル構成](#しくみファイル構成)
 - [ライセンス](#ライセンス)
-
----
 
 ## 主な機能
 
@@ -66,9 +83,21 @@ StorageMonitor は接続中の全ディスクをカード (または表) で並�
 > .NET 10 デスクトップ ランタイムが入っていない場合、初回起動時に Windows がダウンロードページを案内します。
 > 「.NET Desktop Runtime 10.x — Windows x64」をインストールしてください。
 
-## インストール
+## ダウンロードとインストール (exe の場所)
 
-1. [Releases](https://github.com/iwa-kasoutuuuuuka/StorageMonitor/releases) から最新の `StorageMonitor.exe` をダウンロードする
+### exe の場所
+
+| 入手方法 | 場所 |
+|---|---|
+| **最新版を直接ダウンロード** | <https://github.com/iwa-kasoutuuuuuka/StorageMonitor/releases/latest/download/StorageMonitor.exe> |
+| リリースページから | [Releases](https://github.com/iwa-kasoutuuuuuka/StorageMonitor/releases/latest) → 「**Assets**」→ `StorageMonitor.exe` |
+| ソースから自分でビルドした場合 | `publish\StorageMonitor.exe` ([ソースからビルドする](#ソースからビルドする) 参照) |
+
+> GitHub のリポジトリのファイル一覧 (Code タブ) には exe は含まれていません。Releases ページから取得してください。
+
+### インストール手順
+
+1. 上の **直接ダウンロード** のリンクから `StorageMonitor.exe` (約 650 KB) をダウンロードする
 2. 好きなフォルダ (例: `C:\Tools\StorageMonitor\`) に置く
 3. `StorageMonitor.exe` をダブルクリックして起動する
 
@@ -76,7 +105,7 @@ StorageMonitor は接続中の全ディスクをカード (または表) で並�
 
 > **SmartScreen の警告について**
 > 署名のない exe のため、初回起動時に「Windows によって PC が保護されました」と表示されることがあります。
-> 「詳細情報」→「実行」で起動できます。
+> 「詳細情報」→「実行」で起動できます。ブラウザーがダウンロードを警告した場合は「保持」を選んでください。
 
 > **置き場所の注意**
 > USB 接続のドライブに exe を置くと、そのドライブを外したときに起動できなくなります。内蔵ドライブ (C: など) に置くのがおすすめです。
@@ -113,8 +142,6 @@ StorageMonitor は接続中の全ディスクをカード (または表) で並�
 ### タイル表示
 
 既定の表示です。1 台のディスクにつき 1 枚のカードを表示します。
-
-![タイル表示](docs/screenshot-tile.png)
 
 カードの中身 (上から順に):
 
@@ -285,9 +312,11 @@ cd StorageMonitor\StorageMonitor
 # そのまま起動
 dotnet run
 
-# 配布用の exe を 1 ファイルで作る (..\publish\StorageMonitor.exe)
+# 配布用の exe を 1 ファイルで作る → ..\publish\StorageMonitor.exe に出力
 dotnet publish -c Release -p:PublishSingleFile=true -o ..\publish
 ```
+
+ビルドした exe は、クローンしたフォルダ直下の **`publish\StorageMonitor.exe`** にできます (`publish\` は Git の管理対象外)。
 
 ### 診断用オプション
 
@@ -311,6 +340,7 @@ StorageMonitor/
 ├─ README.md
 ├─ LICENSE                   MIT ライセンス
 ├─ docs/                     スクリーンショット
+├─ publish/                  ビルドした exe の出力先 (Git 管理外)
 └─ StorageMonitor/
    ├─ StorageMonitor.csproj  プロジェクト (.NET 10 / WPF)
    ├─ app.manifest           DPI 対応・権限 (asInvoker)
@@ -331,3 +361,343 @@ StorageMonitor/
 [MIT License](LICENSE) © 2026 iwa-kasoutuuuuuka
 
 個人・商用を問わず、無償で使用・複製・改変・再配布できます。再配布する際は著作権表示とライセンス文 (`LICENSE`) を含めてください。本ソフトウェアは無保証で提供されます。
+
+---
+
+<a id="english"></a>
+
+# English
+
+The Performance tab of the Windows 11 Task Manager shows one disk at a time, so with several USB drives connected you cannot tell at a glance which disk is busy right now.
+StorageMonitor lays out every connected disk as cards (or table rows) and shows load, transfer rate and free space in real time.
+
+*(The app's UI is in Japanese. The English labels used below are followed by the Japanese text shown on screen.)*
+
+## Contents
+
+- [Features](#features)
+- [Requirements](#requirements)
+- [Download and install (where the exe is)](#download-and-install-where-the-exe-is)
+- [Usage](#usage)
+  - [Start and exit](#start-and-exit)
+  - [Screen layout](#screen-layout)
+  - [Tile view](#tile-view)
+  - [List view](#list-view)
+  - [What the numbers mean](#what-the-numbers-mean)
+  - [Colors](#colors)
+  - [Disk type badges](#disk-type-badges)
+  - [RAM disks and virtual drives](#ram-disks-and-virtual-drives)
+  - [Memos](#memos)
+  - [Update interval and always on top](#update-interval-and-always-on-top)
+  - [Desktop shortcut](#desktop-shortcut)
+- [Settings file and uninstall](#settings-file-and-uninstall)
+- [Limitations](#limitations)
+- [Troubleshooting](#troubleshooting)
+- [Building from source](#building-from-source)
+- [How it works / file layout](#how-it-works--file-layout)
+- [License](#license)
+
+## Features
+
+- Shows **all physical disks on one screen** (switch between tile view and list view)
+- Real-time **active time, read/write rate, IOPS, response time and queue length** per disk
+- **60-second history graphs** (active time, read/write throughput)
+- **Free space and usage bar** for each drive letter
+- Automatically detects and color-codes **NVMe SSD / SSD / HDD / SD card / USB flash / RAM disk / virtual drive** (can be changed manually)
+- **Measures read/write activity of RAM disks (ImDisk etc.) and virtual drives**, which Task Manager does not show
+- A **memo** per disk (kept even if a USB drive is re-plugged)
+- Load-based colors (green → amber → red) make busy disks stand out
+- **Detects USB drives being plugged/unplugged** automatically
+- Total read/write rate across all disks
+- Update interval 0.5 / 1 / 2 s, always-on-top option
+- No installer, **no administrator rights needed**, works with any Windows display language
+
+## Requirements
+
+| Item | Requirement |
+|---|---|
+| OS | Windows 10 / Windows 11 (64-bit) |
+| Runtime | [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) |
+| Privileges | Runs as a normal user (no admin required) |
+
+> If the .NET 10 Desktop Runtime is missing, Windows points you to the download page on first launch.
+> Install ".NET Desktop Runtime 10.x — Windows x64".
+
+## Download and install (where the exe is)
+
+### Where to get the exe
+
+| Source | Location |
+|---|---|
+| **Direct download (latest)** | <https://github.com/iwa-kasoutuuuuuka/StorageMonitor/releases/latest/download/StorageMonitor.exe> |
+| Release page | [Releases](https://github.com/iwa-kasoutuuuuuka/StorageMonitor/releases/latest) → "**Assets**" → `StorageMonitor.exe` |
+| Built from source yourself | `publish\StorageMonitor.exe` (see [Building from source](#building-from-source)) |
+
+> The exe is not part of the repository's file list (Code tab). Get it from the Releases page.
+
+### Install steps
+
+1. Download `StorageMonitor.exe` (about 650 KB) from the **direct download** link above
+2. Put it in any folder (e.g. `C:\Tools\StorageMonitor\`)
+3. Double-click `StorageMonitor.exe`
+
+There is no installer — the single exe is all you need.
+
+> **SmartScreen warning**
+> The exe is not code-signed, so Windows may show "Windows protected your PC" on first launch.
+> Click "More info" → "Run anyway". If your browser warns about the download, choose "Keep".
+
+> **Where to put it**
+> If you place the exe on a USB drive, it cannot start once that drive is removed. An internal drive (such as C:) is recommended.
+
+## Usage
+
+### Start and exit
+
+- Double-click `StorageMonitor.exe`; measuring starts immediately (first values appear after about 1 s).
+- Close the window to exit. Nothing keeps running in the background.
+- The window can be resized freely. In tile view the number of columns follows the window width.
+
+### Screen layout
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│ StorageMonitor │ Total read 41 MB/s  write 48 MB/s │ [Tile|List] Interval [0.5|1|2 s] □Always on top │ ← header
+├─────────────────────────────────────────────────────────────────────┤
+│  ┌ Disk 0 ┐ ┌ Disk 1 ┐ ┌ Disk 2 ┐                                    │
+│  │        │ │        │ │        │   ← one card per disk               │
+│  └────────┘ └────────┘ └────────┘     (one row per disk in list view) │
+├─────────────────────────────────────────────────────────────────────┤
+│ 7 disks · 1 busy · last update 16:45:34                               │ ← status bar
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+| Area | Contents |
+|---|---|
+| Header, left | Total read rate (blue) / write rate (orange) across all disks |
+| Header, right | View switch (タイル / 一覧), update interval (更新間隔), always on top (常に手前に表示) |
+| Body | Per-disk information, in disk-number order |
+| Status bar | Number of disks, number of "busy" disks (active time ≥ 90%, 高負荷), last update time |
+
+### Tile view
+
+The default view: one card per disk.
+
+Card contents, top to bottom:
+
+1. **Type badge** (NVMe SSD / SSD / HDD …) + **disk name** (e.g. `ディスク 2 (E:)` = Disk 2) + **memo**
+2. Model · bus (NVMe / USB / SATA …) · capacity
+3. Large number at top right: **active time (%)**
+4. **Active time graph** (last 60 s, 0–100%)
+5. **Throughput graph** (last 60 s, blue = read, orange = write). The number at the top left is the graph's current scale and adjusts automatically
+6. Current **read / write / IOPS / response time / queue length**
+7. **Volumes**: drive letter, label, free / total space and usage bar (all partitions of the disk are listed)
+
+The colored strip on top of the card and its border show the disk type (see [Disk type badges](#disk-type-badges)).
+
+### List view
+
+Click "**一覧**" (List) in the header to show every disk as one table row. Handy with many disks or when comparing numbers in columns.
+
+![List view](docs/screenshot-list.png)
+
+| Column | Contents |
+|---|---|
+| Disk | Type badge, disk name, memo / model, bus, capacity |
+| Active time | Bar and % |
+| Throughput (60 s) | Small read/write history graph |
+| Read / Write | Current transfer rate |
+| IOPS / Response / Queue | Current values |
+| Volumes | Free space and usage bar |
+
+The colored left edge of each row shows the disk type. Scroll horizontally if the window is too narrow.
+
+### What the numbers mean
+
+| Item | Meaning | Rule of thumb |
+|---|---|---|
+| **Active time** | Percentage of time the disk was busy servicing reads/writes. Same value as Task Manager's "Active time" | Stuck at 100% means this disk is the bottleneck |
+| **Read / Write** | Data read/written per second (KB/s, MB/s, GB/s; 1 KB = 1024 bytes) | — |
+| **IOPS** | Read + write operations per second | Rises when many small files are handled |
+| **Response time** | Average time per read/write | SSDs are usually under 1 ms, HDDs several to ~15 ms. Tens to hundreds of ms means heavy congestion |
+| **Queue length** | Average number of requests waiting | Staying well above 1 means the disk can't keep up |
+| **Free / total** | Free and total space of the volume (1 GB = 1024³ bytes) | Refreshed every 5 s |
+
+### Colors
+
+| Element | Color | Condition |
+|---|---|---|
+| Active time number / bar | Green | below 50% |
+| | Amber | 50% to below 90% |
+| | Red | 90% or more (counted as "busy" in the status bar) |
+| Throughput | Blue | Read |
+| | Orange | Write |
+| Free space bar | Blue | Less than 90% used |
+| | Red | 90% or more used (low free space) |
+
+### Disk type badges
+
+The badge left of the disk name and the card's strip/border (row edge in list view) show the type.
+
+| Badge (on screen) | Meaning | Color |
+|---|---|---|
+| NVMe SSD | NVMe SSD | Purple |
+| SSD | SATA/other SSD | Indigo |
+| HDD | Hard disk | Brown |
+| SDカード | SD card | Pink |
+| USBメモリ | USB flash drive | Green |
+| RAMディスク | RAM disk | Cyan |
+| 仮想ドライブ | Virtual drive | Blue grey |
+| 不明 | Unknown | Grey |
+
+**How detection works**: the type is inferred from the bus (NVMe / SD …), the media type reported by Windows (SSD / HDD), whether the disk is removable, and words in the model name (`FLASH DRIVE`, `SDXC`, `CARD READER` …). RAM disks / virtual drives are identified by their underlying device (device name containing `ImDisk` or `Ram`).
+
+**Changing the type manually**:
+
+1. **Click the badge** left of the disk name (right-click also works)
+2. Pick the correct type from the menu
+3. To go back to automatic detection, choose "**自動判定 (…)**" (Auto-detect) in the same menu
+
+SD cards behind USB card readers and some external USB SSDs may be misdetected; set them manually. The choice is saved and kept across restarts.
+
+### RAM disks and virtual drives
+
+**RAM disks** created with ImDisk etc. and **virtual drives** created by encryption/compression software are not covered by Windows' disk performance counters, so Task Manager does not show them.
+StorageMonitor finds them automatically and lists them after the physical disks with a name like "**ボリューム (R:)**" (Volume R:).
+
+![RAM disk](docs/screenshot-ramdisk.png)
+
+| Item | For RAM disks / virtual drives |
+|---|---|
+| Read / write / IOPS / throughput graph | ✓ Measured |
+| Free space | ✓ Shown |
+| Active time, response time, queue length | ✗ Not measurable, shown as "—" (an explanation replaces the active time graph) |
+
+- Measurement uses the Windows file-system statistics (`FSCTL_FILESYSTEM_GET_STATISTICS`) and **does not need admin rights**.
+- It counts reads/writes that pass from the file system down to the drive. **Reads served from the Windows file cache are not counted** (the same idea as physical-disk counters), so repeatedly reading the same file shows reads near 0.
+- Activity on a virtual drive may also appear on the physical disk that backs it (looks doubled). The header "total" only counts physical disks.
+
+### Memos
+
+Click "*メモを追加…*" (Add memo…) to the right of the disk name to write a short memo (up to 80 characters) for that disk.
+
+1. Click "メモを追加…" (a frame appears on hover)
+2. Type the memo (e.g. `video assets`, `backup (RAID1)`, `do not unplug`)
+3. Press **Enter** or **Esc** to finish (clicking elsewhere also works)
+
+- Memos are saved automatically (there is no save button)
+- To remove a memo, just delete all its text
+- Memos are tied to the **physical disk's identity (serial number etc.), not the disk number**. If you re-plug a USB drive into another port and its disk number or drive letter changes, the memo stays with that disk
+
+### Update interval and always on top
+
+| Setting | Description |
+|---|---|
+| 更新間隔 (Interval) **0.5秒 / 1秒 / 2秒** | Sampling interval. Shorter shows finer changes. Changing it resets the history graphs (graphs always cover the last 60 s) |
+| **常に手前に表示** (Always on top) | Keeps the window above other windows — useful for watching a copy while doing something else |
+
+> These two settings and the view mode (tile / list) are not saved; every launch starts with the defaults (tile, 1 s, off).
+
+### Desktop shortcut
+
+- In Explorer, right-click `StorageMonitor.exe` → "Show more options" → "Send to" → "Desktop (create shortcut)"
+
+Or in PowerShell (change the path to where you put the exe):
+
+```powershell
+$s = (New-Object -ComObject WScript.Shell).CreateShortcut("$([Environment]::GetFolderPath('Desktop'))\StorageMonitor.lnk")
+$s.TargetPath = "C:\Tools\StorageMonitor\StorageMonitor.exe"
+$s.Save()
+```
+
+You can also pin it to Start or the taskbar (while it runs, right-click its taskbar icon → "Pin to taskbar").
+
+## Settings file and uninstall
+
+Memos and manual type choices are stored in the file below. They are kept even if you move the exe.
+
+```
+%APPDATA%\StorageMonitor\settings.json
+```
+
+**Uninstall**: delete `StorageMonitor.exe` (and any shortcut you made), and optionally the `%APPDATA%\StorageMonitor` folder. The registry is not used.
+
+## Limitations
+
+- RAM disks and virtual drives only report **read/write activity** (no active time, response time or queue length). Non-cached reads (used by some applications) may not be counted. See [RAM disks and virtual drives](#ram-disks-and-virtual-drives).
+- Drives whose file system does not support these statistics (some special file systems) are not shown.
+- If a disk has several partitions, active time and throughput are totals for the whole disk.
+- Network drives are not supported.
+- Type detection is a best guess. Change it manually if it is wrong.
+
+## Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| Does not start / ".NET is required" | Install the [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0) |
+| "Windows protected your PC" | "More info" → "Run anyway" |
+| No disks shown at all | Disk performance counters may be disabled. Run `lodctr /R` in an elevated command prompt and restart |
+| Model or type not shown | Check that the WMI (Windows Management Instrumentation) service is running. Measurements are not affected |
+| A newly plugged USB drive does not appear | It is added within a few seconds once it has a drive letter. If not, restart the app |
+| Status bar shows "エラー: …" (Error) | Restart the app. If it persists, open an Issue with the message |
+
+## Building from source
+
+Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+
+```powershell
+git clone https://github.com/iwa-kasoutuuuuuka/StorageMonitor.git
+cd StorageMonitor\StorageMonitor
+
+# Run directly
+dotnet run
+
+# Build a single-file exe for distribution → written to ..\publish\StorageMonitor.exe
+dotnet publish -c Release -p:PublishSingleFile=true -o ..\publish
+```
+
+The built exe ends up in **`publish\StorageMonitor.exe`** directly under the cloned folder (`publish\` is ignored by Git).
+
+### Diagnostic option
+
+Saves the window to a PNG and exits (used for the screenshots in this README).
+
+```powershell
+StorageMonitor.exe --snapshot out.png        # save tile view 8 s after start, then exit
+StorageMonitor.exe --snapshot out.png list   # save list view
+```
+
+## How it works / file layout
+
+- Measurements use the Windows performance counters `\PhysicalDisk(*)\…` through the **PDH API**. Counters are added by their English names (`PdhAddEnglishCounter`), so it works the same on any Windows display language.
+- Active time is `100 − % Idle Time`, the same calculation as Task Manager.
+- For drives without performance counters (RAM disks etc.), it sends `FSCTL_FILESYSTEM_GET_STATISTICS` to a handle of the drive's root folder and computes rates from the difference to the previous sample (32-bit counter wraparound is handled).
+- Model, bus and type come from WMI (`MSFT_Disk` / `MSFT_PhysicalDisk` in `root\Microsoft\Windows\Storage`, and `Win32_DiskDrive`).
+- Sampling and WMI queries run on background threads; the UI updates through data binding. Graphs are drawn directly in WPF `OnRender`, so they are lightweight.
+
+```
+StorageMonitor/
+├─ README.md
+├─ LICENSE                   MIT License
+├─ docs/                     Screenshots
+├─ publish/                  Output folder of a local build (not in Git)
+└─ StorageMonitor/
+   ├─ StorageMonitor.csproj  Project (.NET 10 / WPF)
+   ├─ app.manifest           DPI awareness, privileges (asInvoker)
+   ├─ App.xaml(.cs)          Colors and styles
+   ├─ MainWindow.xaml(.cs)   UI, sampling loop, memo and type menu handling
+   ├─ PdhDiskReader.cs       Reads disk counters via PDH
+   ├─ VolumeStatsReader.cs   Measures RAM disks / virtual drives via file-system statistics
+   ├─ DiskMetadata.cs        Model / bus / type detection, free space
+   ├─ DiskSettings.cs        Memo and type storage (settings.json), type colors
+   ├─ HistoryGraph.cs        60-second history buffer and lightweight graph
+   ├─ ViewModels.cs          View data
+   ├─ Format.cs              Number formatting (MB/s, GB, ms)
+   └─ Assets/                Icons (app.ico, icon.png)
+```
+
+## License
+
+[MIT License](LICENSE) © 2026 iwa-kasoutuuuuuka
+
+Free to use, copy, modify and redistribute, for personal or commercial use. Include the copyright notice and the license text (`LICENSE`) when redistributing. The software is provided without warranty.
